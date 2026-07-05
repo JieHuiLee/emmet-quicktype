@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EmmetQuickType</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <section class="practice-arena">
+      <div class="arena-head">
+        <div class="arena-brand">
+          <strong>EmmetQuickType</strong>
+          <span id="lessonCounter">Lesson 1 / 13</span>
+        </div>
+        <div class="arena-nav">
+          <button class="mode-button is-active" data-mode="lesson" type="button">Lesson</button>
+          <button class="mode-button" data-mode="random" type="button">Random</button>
+          <button class="mode-button" data-mode="review" type="button">Review</button>
+        </div>
+      </div>
+
+      <div class="arena-stage">
+        <article class="arena-pane">
+          <div class="code-toolbar">
+            <span>Question HTML</span>
+            <span id="questionFocus">Focus syntax</span>
+          </div>
+          <div class="code-block" id="questionCode"></div>
+        </article>
+
+        <article class="arena-pane">
+          <div class="code-toolbar">
+            <span>Generated HTML</span>
+            <span class="preview-status" id="previewStatus">Waiting for input</span>
+          </div>
+          <div class="code-block" id="previewCode"></div>
+        </article>
+      </div>
+
+      <div class="arena-footer">
+        <article class="task-card">
+          <p class="eyebrow">Question</p>
+          <h2 id="questionTitle">Loading lesson...</h2>
+          <p class="task-copy" id="questionPrompt">观察左边 HTML 结构，写出最短的 Emmet 缩写。</p>
+
+          <div class="task-meta">
+            <span class="meta-badge" id="questionCategory">Category</span>
+            <span class="meta-badge" id="questionDifficulty">Difficulty</span>
+          </div>
+        </article>
+
+        <article class="console-card">
+          <div class="console-head">
+            <div>
+              <p class="eyebrow">Type Practice</p>
+            </div>
+            <span class="expected-chip" id="expectedAnswer">Answer hidden until Validate</span>
+          </div>
+
+          <label class="editor-wrap" for="practiceInput">
+            <span class="editor-label">Input line</span>
+            <textarea id="practiceInput" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="例如：nav&gt;ul&gt;li"></textarea>
+          </label>
+
+          <div class="button-row">
+            <button class="action-button primary" id="runButton" type="button">Run</button>
+            <button class="action-button success" id="validateButton" type="button">Validate</button>
+            <button class="action-button" id="clearButton" type="button">Clear</button>
+            <button class="action-button" id="nextButton" type="button">Next</button>
+          </div>
+
+          <div class="result-banner" id="resultBanner">
+            <strong>Ready.</strong>
+            <span>Waiting for answer.</span>
+          </div>
+
+          <div class="compare-grid">
+            <div class="compare-card">
+              <span class="info-label">Expected Answer</span>
+              <code id="expectedAbbreviation">Hidden until validate</code>
+            </div>
+            <div class="compare-card">
+              <span class="info-label">Your Input</span>
+              <code id="submittedAbbreviation">Nothing yet</code>
+            </div>
+            <div class="compare-card wide">
+              <span class="info-label">Difference</span>
+              <p id="differenceCopy">点击 Validate 后，这里会告诉你哪里不同。</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="overview-grid">
+      <article class="metric-card panel">
+        <span class="metric-label">Progress</span>
+        <strong id="progressValue">0%</strong>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <p id="progressCopy">0 / 13 lessons cleared</p>
+      </article>
+
+      <article class="metric-card panel">
+        <span class="metric-label">Accuracy</span>
+        <strong id="accuracyValue">0%</strong>
+        <p id="accuracyCopy">Validate to start tracking your hit rate.</p>
+      </article>
+
+      <article class="metric-card panel">
+        <span class="metric-label">Streak</span>
+        <strong id="streakValue">0 days</strong>
+        <p id="streakCopy">Practice today to keep the chain alive.</p>
+      </article>
+
+      <article class="metric-card panel accent-card">
+        <span class="metric-label">Review Queue</span>
+        <strong id="reviewCount">0 items</strong>
+        <p id="reviewCopy">Wrong answers are collected automatically.</p>
+      </article>
+    </section>
+
+    <section class="dashboard-grid">
+      <article class="panel info-panel">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Syntax Explanation</p>
+            <h2 id="syntaxTitle">语法说明</h2>
+          </div>
+        </div>
+
+        <div class="info-grid">
+          <div class="info-card">
+            <span class="info-label">Syntax</span>
+            <code id="syntaxSymbol">></code>
+          </div>
+          <div class="info-card">
+            <span class="info-label">中文解释</span>
+            <p id="syntaxDescription">当前语法说明会显示在这里。</p>
+          </div>
+          <div class="info-card">
+            <span class="info-label">Example</span>
+            <code id="syntaxExample">nav&gt;ul&gt;li</code>
+          </div>
+          <div class="info-card">
+            <span class="info-label">Tip</span>
+            <p id="syntaxTip">用一句好记的话帮你形成输入反射。</p>
+          </div>
+        </div>
+
+        <div class="mistake-card">
+          <span class="info-label">Common Mistake</span>
+          <p id="commonMistake">这里会告诉你这一课最容易写错的地方。</p>
+        </div>
+      </article>
+
+      <article class="panel analytics-panel">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Progress Dashboard</p>
+            <h2>学习面板</h2>
+          </div>
+          <button class="ghost-button" id="resetProgress" type="button">Reset Local Progress</button>
+        </div>
+
+        <div class="analytics-grid">
+          <div class="analytics-card">
+            <span class="info-label">Questions Completed</span>
+            <strong id="completedCount">0</strong>
+          </div>
+          <div class="analytics-card">
+            <span class="info-label">Correct Answers</span>
+            <strong id="correctCount">0</strong>
+          </div>
+          <div class="analytics-card">
+            <span class="info-label">Average Time</span>
+            <strong id="averageTime">0.0s</strong>
+          </div>
+          <div class="analytics-card">
+            <span class="info-label">Weak Spot</span>
+            <strong id="weakSpot">None yet</strong>
+          </div>
+        </div>
+
+        <div class="mistake-heatmap">
+          <div class="section-header">
+            <span class="info-label">Most Frequent Mistakes</span>
+          </div>
+          <div id="mistakeHeatmap" class="tag-cloud"></div>
+        </div>
+
+        <div class="achievements">
+          <div class="section-header">
+            <span class="info-label">Achievements</span>
+          </div>
+          <div id="achievementList" class="tag-cloud"></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="dashboard-grid bottom-grid">
+      <article class="panel notebook-panel">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Wrong Notebook</p>
+            <h2>错题本</h2>
+          </div>
+          <button class="link-button" id="switchReviewMode" type="button">Open Review Mode</button>
+        </div>
+
+        <div class="notebook-list" id="wrongNotebook"></div>
+      </article>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

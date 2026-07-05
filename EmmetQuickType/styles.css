@@ -1,0 +1,584 @@
+:root {
+  --bg: #eef2ff;
+  --panel: rgba(255, 255, 255, 0.9);
+  --panel-border: rgba(19, 29, 74, 0.08);
+  --navy: #181f49;
+  --navy-2: #232d64;
+  --navy-3: #121838;
+  --ink: #111735;
+  --muted: #6a7192;
+  --accent: #4d79ff;
+  --accent-soft: rgba(77, 121, 255, 0.14);
+  --teal: #11b7a1;
+  --danger: #ef5c78;
+  --line: rgba(92, 107, 166, 0.16);
+  --shadow: 0 24px 70px rgba(24, 31, 73, 0.12);
+  --radius-xl: 18px;
+  --radius-lg: 12px;
+  --radius-md: 10px;
+  --radius-sm: 8px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: "Space Grotesk", "Segoe UI", sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(77, 121, 255, 0.18), transparent 28%),
+    radial-gradient(circle at right top, rgba(17, 183, 161, 0.12), transparent 22%),
+    linear-gradient(180deg, #edf2ff 0%, #f3f4fb 55%, #f7f6fb 100%);
+}
+
+button,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app-shell {
+  width: min(1460px, calc(100vw - 32px));
+  margin: 12px auto 40px;
+}
+
+.panel {
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-xl);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(16px);
+}
+
+.eyebrow,
+.metric-label,
+.info-label,
+.code-toolbar,
+.arena-label,
+.meta-badge,
+.preview-status {
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.eyebrow,
+.metric-label,
+.info-label,
+.arena-label {
+  color: var(--accent);
+}
+
+.task-card h2,
+.console-card h2,
+.panel h2,
+.metric-card strong {
+  margin: 0;
+}
+
+.task-copy,
+.metric-card p,
+.result-banner span,
+.info-card p,
+.mistake-card p,
+.compare-card p {
+  color: var(--muted);
+}
+
+.arena-nav,
+.task-meta,
+.button-row,
+.tag-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ghost-button,
+.mode-button,
+.action-button,
+.link-button,
+.meta-badge,
+.expected-chip {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.ghost-button,
+.mode-button,
+.action-button,
+.link-button {
+  padding: 11px 16px;
+  color: var(--navy);
+  transition: transform 160ms ease, background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.ghost-button:hover,
+.mode-button:hover,
+.action-button:hover,
+.link-button:hover {
+  transform: translateY(-1px);
+}
+
+.mode-button.is-active {
+  background: var(--navy);
+  color: #f9fbff;
+  border-color: var(--navy);
+}
+
+.practice-arena {
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid rgba(25, 39, 99, 0.12);
+  background:
+    linear-gradient(180deg, rgba(34, 46, 99, 0.98), rgba(23, 31, 73, 0.99));
+  box-shadow: 0 30px 90px rgba(16, 23, 56, 0.22);
+  margin-bottom: 18px;
+}
+
+.arena-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  align-items: center;
+  padding: 14px 16px;
+  color: #f3f6ff;
+  background: rgba(8, 13, 34, 0.24);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.arena-brand {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.arena-brand strong {
+  font-size: 1.05rem;
+}
+
+.arena-brand span {
+  padding: 7px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(236, 241, 255, 0.86);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.arena-nav .mode-button {
+  background: rgba(255, 255, 255, 0.1);
+  color: #eef3ff;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.arena-nav .mode-button.is-active {
+  background: #f7f9ff;
+  color: var(--navy);
+}
+
+.arena-stage {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.arena-pane {
+  min-height: 390px;
+}
+
+.arena-pane + .arena-pane {
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.code-toolbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  padding: 16px 18px;
+  color: rgba(236, 241, 255, 0.82);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.preview-status {
+  padding: 8px 12px;
+  border-radius: 999px;
+  color: rgba(236, 241, 255, 0.82);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.preview-status.is-success {
+  color: #9ef2de;
+  background: rgba(17, 183, 161, 0.14);
+}
+
+.preview-status.is-error {
+  color: #ffc2ce;
+  background: rgba(239, 92, 120, 0.14);
+}
+
+.code-block {
+  min-height: 330px;
+  padding: 18px 0;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.96rem;
+  color: #f6f8ff;
+}
+
+.code-line {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  gap: 10px;
+  padding: 4px 18px;
+}
+
+.line-number {
+  color: rgba(151, 166, 226, 0.62);
+  text-align: right;
+  user-select: none;
+}
+
+.line-text {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.line-text.is-highlight {
+  color: #8df0d0;
+}
+
+.arena-footer {
+  display: grid;
+  grid-template-columns: minmax(360px, 0.95fr) minmax(420px, 1.05fr);
+  gap: 0;
+  background: #f8faff;
+  border-top: 1px solid rgba(21, 29, 67, 0.08);
+}
+
+.task-card,
+.console-card,
+.metric-card,
+.info-panel,
+.analytics-panel,
+.notebook-panel {
+  padding: 22px;
+}
+
+.task-card {
+  border-right: 1px solid rgba(21, 29, 67, 0.08);
+}
+
+.task-card h2,
+.console-card h2,
+.panel h2 {
+  font-size: clamp(1.34rem, 2vw, 1.9rem);
+}
+
+.task-meta {
+  margin: 18px 0 14px;
+}
+
+.meta-badge {
+  padding: 8px 12px;
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.tag-pill {
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(77, 121, 255, 0.1);
+  color: var(--navy);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.console-head,
+.panel-header,
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: start;
+}
+
+.expected-chip {
+  padding: 9px 12px;
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.editor-wrap,
+.result-banner,
+.compare-card,
+.info-card,
+.mistake-card,
+.analytics-card,
+.notebook-item {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: rgba(252, 253, 255, 0.88);
+}
+
+.editor-wrap {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  margin-top: 16px;
+}
+
+.editor-label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+#practiceInput {
+  width: 100%;
+  min-height: 84px;
+  resize: none;
+  border: 0;
+  background: #121a3e;
+  color: #f6f8ff;
+  border-radius: 18px;
+  padding: 18px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 1rem;
+  line-height: 1.7;
+  outline: none;
+  box-shadow: inset 0 0 0 1px rgba(121, 145, 250, 0.18);
+}
+
+.button-row {
+  margin-top: 16px;
+}
+
+.action-button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.action-button.success {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #fff;
+}
+
+.result-banner {
+  display: grid;
+  gap: 6px;
+  padding: 16px 18px;
+  margin-top: 16px;
+}
+
+.result-banner.is-correct {
+  border-color: rgba(17, 183, 161, 0.36);
+  background: rgba(17, 183, 161, 0.08);
+}
+
+.result-banner.is-wrong {
+  border-color: rgba(239, 92, 120, 0.34);
+  background: rgba(239, 92, 120, 0.08);
+}
+
+.compare-grid,
+.overview-grid,
+.dashboard-grid,
+.analytics-grid,
+.info-grid {
+  display: grid;
+  gap: 18px;
+}
+
+.compare-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 16px;
+}
+
+.compare-card,
+.info-card,
+.mistake-card,
+.analytics-card,
+.notebook-item {
+  padding: 16px;
+}
+
+.compare-card code,
+.info-card code {
+  display: block;
+  margin-top: 8px;
+  font-family: "IBM Plex Mono", monospace;
+  color: var(--navy);
+  white-space: pre-wrap;
+}
+
+.compare-card.wide {
+  grid-column: 1 / -1;
+}
+
+.overview-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: 18px;
+}
+
+.metric-card strong {
+  display: block;
+  margin: 12px 0 10px;
+  font-size: clamp(1.7rem, 2vw, 2.4rem);
+}
+
+.progress-track {
+  height: 12px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(77, 121, 255, 0.12);
+}
+
+.progress-fill {
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--accent), #78e0d0);
+  transition: width 220ms ease;
+}
+
+.accent-card {
+  background:
+    radial-gradient(circle at top right, rgba(17, 183, 161, 0.18), transparent 32%),
+    rgba(255, 255, 255, 0.94);
+}
+
+.dashboard-grid {
+  grid-template-columns: 1fr 1fr;
+  margin-bottom: 18px;
+}
+
+.bottom-grid {
+  grid-template-columns: 1fr;
+}
+
+.info-grid,
+.analytics-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 16px;
+}
+
+.mistake-card,
+.mistake-heatmap,
+.achievements {
+  margin-top: 16px;
+}
+
+.analytics-card strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 1.36rem;
+}
+
+.tag-cloud {
+  margin-top: 12px;
+}
+
+.tag-pill.is-danger {
+  background: rgba(239, 92, 120, 0.12);
+}
+
+.tag-pill.is-accent {
+  background: rgba(77, 121, 255, 0.12);
+}
+
+.notebook-list {
+  display: grid;
+  gap: 12px;
+}
+
+.notebook-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 12px;
+}
+
+.notebook-meta span {
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(17, 183, 161, 0.1);
+  color: var(--navy);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.empty-state {
+  padding: 18px;
+  border-radius: var(--radius-lg);
+  border: 1px dashed var(--line);
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.52);
+}
+
+@media (max-width: 1220px) {
+  .arena-head,
+  .arena-footer,
+  .overview-grid,
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .arena-head {
+    display: grid;
+  }
+
+  .task-card {
+    border-right: 0;
+    border-bottom: 1px solid rgba(21, 29, 67, 0.08);
+  }
+}
+
+@media (max-width: 860px) {
+  .app-shell {
+    width: min(100vw - 16px, 100%);
+    margin: 8px auto 24px;
+  }
+
+  .task-card,
+  .console-card,
+  .metric-card,
+  .info-panel,
+  .analytics-panel,
+  .notebook-panel {
+    padding: 18px;
+  }
+
+  .arena-stage,
+  .compare-grid,
+  .overview-grid,
+  .dashboard-grid,
+  .analytics-grid,
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .arena-pane + .arena-pane {
+    border-left: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .code-line {
+    grid-template-columns: 32px minmax(0, 1fr);
+    padding: 4px 14px;
+  }
+
+  .console-head,
+  .panel-header {
+    flex-direction: column;
+  }
+}
